@@ -49,3 +49,7 @@ The canonical production origin is `https://kronika82.vercel.app`. Preview and h
 Published-only /s/:slug returns server-rendered OG metadata through api/share.js, with no body selection and no-store caching. Browser-only navigation leads to protected /a/:slug. share-meta.js supplies consistent automatic title/lead/public-image selection in server and editor. Reader share/copy controls use /s links. See docs/SHARE-PREVIEWS-20261107.md.
 
 Article sharing uses the shared article-share.js in SSR and legacy dynamic views. The WhatsApp action encodes only the visible title and canonical public /s/ URL in a wa.me link; it does not read the protected body.
+
+### 2026-12-22 · Na stole i HomeStack
+
+Edytor wstawia sekcję Markdown do treści. Po wstawieniu działa zwykły zapis szkicu. GET /api/kitchen sprawdza własny token serwera (w repozytorium tylko SHA-256), zwraca jedynie opublikowane wpisy na-stole. Rotacja wymaga zmiany skrótu i lokalnego tokenu. Dotychczasowe artykuły pozostają bez zmian.

@@ -389,6 +389,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined')(()=>{
     articleForm.elements.id.value=a.id;
     articleForm.elements.title.value=a.title||'';
     articleForm.elements.section.value=sections[a.section]?a.section:'Aktualności';
+    articleForm.elements.section.dispatchEvent(new Event('recipe-refresh'));
     articleForm.elements.summary.value=a.summary||'';
     articleForm.elements.content.value=a.content||'';
     articleForm.elements.newsletter_teaser.value=a.newsletter_teaser||'';
@@ -851,6 +852,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined')(()=>{
     apply:snapshot=>{
       articleForm.reset();
       for(const name of fieldNames){const el=articleForm.elements[name];if(!el||!(name in snapshot.fields))continue;if(el.type==='checkbox')el.checked=!!snapshot.fields[name];else el.value=snapshot.fields[name];}
+      articleForm.elements.section.dispatchEvent(new Event('recipe-refresh'));
       recoveredMain=window.CH82Drafts.fileFrom(snapshot.main);
       if(String(shareArticle?.id||'')!==String(snapshot.fields.id||''))shareArticle=null;
       updateSharePreview();
@@ -1161,4 +1163,48 @@ if(typeof window!=='undefined'&&typeof document!=='undefined')(()=>{
   // Leave the auth callback synchronously; SDK calls inside it can deadlock.
   db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showSession(session).catch(error=>status(loginStatus,error.message,true)),0);});
   db.auth.getSession().then(({data})=>showSession(data.session)).catch(error=>status(loginStatus,error.message,true));
+})();
+(() => {
+  if (typeof document === 'undefined') return;
+  const section = document.querySelector('select[name=section]');
+  const content = document.querySelector('textarea[name=content]');
+  if (!section || !content) return;
+  const panel = document.createElement('details');
+  panel.innerHTML = '<summary>Na stole · dodaj przepis do treści</summary><p>Wpisz każdy składnik i krok w osobnym wierszu. Po wstawieniu edytuj przepis w treści artykułu. Dopiero wstawiona treść trafia do szkicu.</p>';
+  const labels = ['Nazwa potrawy','Kategoria','Porcje','Forma (cm)','Przygotowanie (min)','Pieczenie (min)','Temperatura (°C)','Składniki','Przygotowanie','Notatki'];
+  const fields = labels.map((name,i) => {
+    const label = document.createElement('label');
+    label.textContent = name;
+    const field = document.createElement(i >= 7 ? 'textarea' : 'input');
+    if (i >= 7) field.rows = 4;
+    label.append(field);
+    panel.append(label);
+    return field;
+  });
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'button-secondary';
+  button.textContent = 'Wstaw na końcu artykułu';
+  button.onclick = () => {
+    const values = fields.map(f => f.value.trim());
+    for (const i of [7,8]) if (!values[i]) { fields[i].focus(); return; }
+    const lines = ['## Przepis'];
+    values.slice(0,7).forEach((value,i) => {if (value) lines.push(labels[i]+': '+value);});
+    for (const i of [7,8,9]) if (values[i]) {
+      lines.push('', '### '+labels[i], ...values[i].split(/\n/).filter(s=>s.trim()).map(s=>'- '+s.trim().replace(/^[-•] +/,'')));
+    }
+    content.value = [content.value.trimEnd(), lines.join('\n')].filter(Boolean).join('\n\n');
+    content.dispatchEvent(new Event('input',{bubbles:true}));
+    fields.forEach(f=>{f.value='';});
+    panel.open = false;
+    content.focus();
+    content.scrollTop = content.scrollHeight;
+  };
+  panel.append(button);
+  content.closest('label').before(panel);
+  const refresh = () => { panel.hidden = section.value !== 'Na Stole'; };
+  section.addEventListener('change',refresh);
+  section.addEventListener('recipe-refresh',refresh);
+  section.form.addEventListener('reset',()=>queueMicrotask(refresh));
+  refresh();
 })();

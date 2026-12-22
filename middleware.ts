@@ -104,6 +104,7 @@ export default async function middleware(request){
     pathname==='/offline.html' ||
     pathname==='/manifest.webmanifest' ||
     pathname==='/api/access' ||
+    pathname==='/api/kitchen' || // Independent read-only bearer check in api/kitchen.js
     pathname==='/robots.txt' ||
     /^\/s\/[^/]+\/?$/.test(pathname) ||
     pathname==='/api/share' ||

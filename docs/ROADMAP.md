@@ -18,3 +18,7 @@
 - [x] PLAN-012 DONE — Dedicated WhatsApp action in both article views, Unicode/escaping and browser regression checks, then production release verification.
 
 - [x] PLAN-013 DONE — Simplify article sharing to WhatsApp and styled copy, with accessible feedback and manual fallback.
+
+### 2026-12-22 · Na stole i HomeStack
+
+Edytor wstawia sekcję Markdown do treści. Po wstawieniu działa zwykły zapis szkicu. GET /api/kitchen sprawdza własny token serwera (w repozytorium tylko SHA-256), zwraca jedynie opublikowane wpisy na-stole. Rotacja wymaga zmiany skrótu i lokalnego tokenu. Dotychczasowe artykuły pozostają bez zmian.

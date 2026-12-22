@@ -78,3 +78,7 @@
 - State: DONE (implemented; deployment verification follows).
 - Decision: Show only WhatsApp and a matching copy button, with feedback after action and a selected read-only URL on clipboard failure. Both views retain title plus canonical /s/ WhatsApp encoding.
 - Rationale: Clear, accessible actions without redundant links or idle feedback space.
+
+### 2026-12-22 · Na stole i HomeStack
+
+Edytor wstawia sekcję Markdown do treści. Po wstawieniu działa zwykły zapis szkicu. GET /api/kitchen sprawdza własny token serwera (w repozytorium tylko SHA-256), zwraca jedynie opublikowane wpisy na-stole. Rotacja wymaga zmiany skrótu i lokalnego tokenu. Dotychczasowe artykuły pozostają bez zmian.
