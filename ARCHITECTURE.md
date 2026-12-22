@@ -53,3 +53,5 @@ Article sharing uses the shared article-share.js in SSR and legacy dynamic views
 ### 2026-12-22 · Na stole i HomeStack
 
 Edytor wstawia sekcję Markdown do treści. Po wstawieniu działa zwykły zapis szkicu. GET /api/kitchen sprawdza własny token serwera (w repozytorium tylko SHA-256), zwraca jedynie opublikowane wpisy na-stole. Rotacja wymaga zmiany skrótu i lokalnego tokenu. Dotychczasowe artykuły pozostają bez zmian.
+
+Synchronizacja przyrostowa używa nagłówka X-Kitchen-Known ze skrótami SHA-256 pobranych artykułów. Brak nagłówka oznacza pełny odczyt.

@@ -20,7 +20,12 @@ module.exports = async function kitchen(req, res) {
     if (!response.ok) throw Error();
     const rows = await response.json();
     if (!Array.isArray(rows) || response.headers.get('content-range')?.split('/')[1] !== String(rows.length)) throw Error();
-    return res.status(200).json(rows);
+    const known = new Set(String(req.headers['x-kitchen-known'] || '').split(','));
+    const items = rows.map(row => {
+      const version = createHash('sha256').update(JSON.stringify(row)).digest('hex');
+      return known.has(version) ? {version} : {...row, version};
+    });
+    return res.status(200).json(items);
   } catch {
     return res.status(503).end();
   }
